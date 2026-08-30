@@ -1,0 +1,11 @@
+{
+  "info": {"name":"Resource Booking System","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"baseUrl","value":"http://localhost:8080"},{"key":"token","value":""}],
+  "item":[
+    {"name":"Login USER","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"username\": \"user\",\n  \"password\": \"User@123\"\n}"},"url":{"raw":"{{baseUrl}}/auth/login","host":["{{baseUrl}}"],"path":["auth","login"]}}},
+    {"name":"Login ADMIN","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"username\": \"admin\",\n  \"password\": \"Admin@123\"\n}"},"url":{"raw":"{{baseUrl}}/auth/login","host":["{{baseUrl}}"],"path":["auth","login"]}}},
+    {"name":"Get Resources","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":{"raw":"{{baseUrl}}/api/resources","host":["{{baseUrl}}"],"path":["api","resources"]}}},
+    {"name":"Create Reservation","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],"body":{"mode":"raw","raw":"{\n  \"resourceId\": 1,\n  \"startTime\": \"2026-09-10T10:00:00\",\n  \"endTime\": \"2026-09-10T18:00:00\"\n}"},"url":{"raw":"{{baseUrl}}/api/reservations","host":["{{baseUrl}}"],"path":["api","reservations"]}}},
+    {"name":"Search Reservations","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":{"raw":"{{baseUrl}}/api/reservations?page=0&size=10&sort=price,desc","host":["{{baseUrl}}"],"path":["api","reservations"],"query":[{"key":"page","value":"0"},{"key":"size","value":"10"},{"key":"sort","value":"price,desc"}]}}}
+  ]
+}
